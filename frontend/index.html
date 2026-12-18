@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaadi Seating Solver</title>
+  <meta name="description" content="Seats 400 winter wedding guests, then fits in a late RSVP while moving as few people as possible.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23f7a81b'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <section class="story" aria-live="polite">
+      <p class="name">Shaadi Seating Solver</p>
+      <h1 id="headline">Everyone wants the warm tables.</h1>
+      <p id="detail">A December wedding, 42 tables, and cold air at the door. Give it your guest list and it finds a seat for everyone.</p>
+
+      <div class="actions" id="start-actions">
+        <button class="main" id="use-sample" disabled>Seat the 400 sample guests</button>
+        <input type="file" id="upload" accept=".csv,text/csv">
+        <label class="quiet" for="upload">Upload a guest list (CSV)</label>
+        <button class="link" id="template">Download an example CSV</button>
+      </div>
+
+      <div class="actions" id="plan-actions" hidden>
+        <button class="main" id="late">A late family just RSVP'd</button>
+        <button class="quiet" id="compare" hidden>Show what starting over does</button>
+        <button class="quiet" id="apart">Keep two people apart</button>
+        <button class="link" id="download">Download the seating plan</button>
+        <button class="link" id="restart">Start with a new list</button>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="hall" aria-label="Map of the wedding hall">
+      <svg id="map" viewBox="0 0 1120 726" role="group" aria-label="42 tables. Choose a table to see who sits there."></svg>
+      <ul class="legend">
+        <li><i class="dot"></i>Guest</li>
+        <li><i class="dot old"></i>Grandparent</li>
+        <li><i class="dot chair"></i>Wheelchair user</li>
+        <li><i class="dot empty"></i>Empty seat</li>
+        <li class="after"><i class="dot moved"></i>Moved</li>
+        <li class="after"><i class="dot late"></i>Just arrived</li>
+      </ul>
+      <div id="tip" hidden></div>
+    </section>
+  </main>
+
+  <section class="rules" id="rules" aria-label="Score for each rule" hidden></section>
+
+  <section class="moves" id="moves" hidden>
+    <h2>Who changes table</h2>
+    <ul id="move-list"></ul>
+  </section>
+
+  <section class="list" id="list" hidden>
+    <header>
+      <h2>Who sits where</h2>
+      <label>Find a guest <input type="search" id="search" placeholder="Name or family" autocomplete="off"></label>
+    </header>
+    <div id="table-list"></div>
+  </section>
+
+  <footer>
+    <p>Your guest list is never stored. It goes to the solver, and the plan comes straight back.</p>
+  </footer>
+
+  <dialog id="late-dialog">
+    <form method="dialog" id="late-form">
+      <h2>Who is coming?</h2>
+      <label>Family <input id="late-family" required maxlength="60"></label>
+      <div id="late-rows"></div>
+      <button type="button" class="link" id="add-person">Add a person</button>
+      <menu>
+        <button type="button" class="quiet" data-close>Cancel</button>
+        <button class="main">Find them seats</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="apart-dialog">
+    <form method="dialog" id="apart-form">
+      <h2>Keep two people apart</h2>
+      <label>First person <input id="apart-a" list="names" required autocomplete="off"></label>
+      <label>Second person <input id="apart-b" list="names" required autocomplete="off"></label>
+      <datalist id="names"></datalist>
+      <p class="message" id="apart-message"></p>
+      <menu>
+        <button type="button" class="quiet" data-close>Cancel</button>
+        <button class="main">Keep them apart</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
