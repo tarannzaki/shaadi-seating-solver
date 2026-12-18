@@ -3,11 +3,12 @@
 The website sends a POST request with JSON. "action" says what to do:
 
   {"action": "sample"}
-      -> the sample guest list and the late family, as CSV text
+      -> the tables, the sample guest list and the late family (CSV text)
   {"action": "solve", "guests_csv": "..."}
       -> tables, guests, seats and score
   {"action": "replan", "guests_csv": "...", "late_csv": "...", "seats": {...}}
-      -> the same, plus who moved and how many would move if we started over
+      -> the same, plus who moved, and the plan we'd get by starting over.
+         late_csv may be left out, to re-plan after adding a keep-apart pair.
 
 Nothing is stored. Every request carries everything it needs.
 """
@@ -36,7 +37,8 @@ def text_field(data, key):
 
 def do_sample(data):
     guests, late = make_sample()
-    return {"guests_csv": write_csv(guests), "late_csv": write_csv(late)}
+    return {"tables": build_tables(),
+            "guests_csv": write_csv(guests), "late_csv": write_csv(late)}
 
 
 def do_solve(data):
@@ -47,7 +49,9 @@ def do_solve(data):
 def do_replan(data):
     tables = build_tables()
     guests = read_guests(text_field(data, "guests_csv"))
-    late = read_guests(text_field(data, "late_csv"), first_number=len(guests) + 1)
+    late = []
+    if data.get("late_csv"):
+        late = read_guests(text_field(data, "late_csv"), first_number=len(guests) + 1)
     seats = check_seats(data.get("seats"), guests, tables)
 
     everyone = guests + late
@@ -55,6 +59,7 @@ def do_replan(data):
     fresh = solve(everyone, tables)
     return {"tables": tables, "guests": everyone,
             "late_ids": [g["id"] for g in late],
+            "fresh_seats": fresh["seats"],
             "moved_if_started_over": len(moved_guests(seats, fresh["seats"])),
             **result}
 

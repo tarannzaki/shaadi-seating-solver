@@ -21,10 +21,24 @@ class LambdaTests(unittest.TestCase):
         _, sample = call(action="sample")
         status, plan = call(action="solve", guests_csv=sample["guests_csv"])
         self.assertEqual((status, len(plan["seats"])), (200, 400))
-        status, new = call(action="replan", seats=plan["seats"], **sample)
+        status, new = call(action="replan", seats=plan["seats"],
+                           guests_csv=sample["guests_csv"], late_csv=sample["late_csv"])
         self.assertEqual((status, len(new["seats"])), (200, 406))
         self.assertEqual(len(new["late_ids"]), 6)
         self.assertLess(len(new["moved"]), new["moved_if_started_over"])
+
+    def test_new_keep_apart_pair_moves_few_guests(self):
+        _, sample = call(action="sample")
+        _, plan = call(action="solve", guests_csv=sample["guests_csv"])
+        names = {g["id"]: g["name"] for g in plan["guests"]}
+        a = "G001"
+        b = next(g for g, t in plan["seats"].items() if t == plan["seats"][a] and g != a)
+        lines = sample["guests_csv"].splitlines()
+        lines[1] += names[b]
+        status, new = call(action="replan", guests_csv="\n".join(lines), seats=plan["seats"])
+        self.assertEqual(status, 200)
+        self.assertNotEqual(new["seats"][a], new["seats"][b])
+        self.assertLess(len(new["moved"]), 15)
 
     def test_base64_body(self):
         body = base64.b64encode(b'{"action": "sample"}').decode()

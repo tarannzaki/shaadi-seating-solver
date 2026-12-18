@@ -333,7 +333,11 @@ def replan(guests, tables, old_seats, seed=2, steps=SEARCH_STEPS, tries=3):
         for guest in plan.guests:
             if guest in old_seats:
                 plan.place(guest, old_seats[guest])
-        newcomers = {g["family"] for g in guests if g["id"] not in old_seats}
+        # A new keep-apart pair may share a table in the old plan: one gets up.
+        for a, b in plan.pairs:
+            if a in plan.seat and plan.seat[a] == plan.seat.get(b):
+                plan.place(b, None)
+        newcomers = {g["family"] for g in guests if g["id"] not in plan.seat}
         _seat_greedily(plan, newcomers)
         _improve(plan, random.Random(seed + attempt), steps // tries, start_heat=15)
         cost = plan.total_cost()
