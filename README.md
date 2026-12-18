@@ -4,7 +4,7 @@ Seats 400 wedding guests at 42 tables. When a family of six RSVPs late, it finds
 
 ![The hall after a late family arrives. The page says "Moved only 10 guests", and lines show who changed table.](docs/late-rsvp.png)
 
-**Live site:** not online yet. The AWS deployment is in progress.
+**Live site:** https://main.dise7lif68h8y.amplifyapp.com
 
 ## The problem
 
@@ -74,7 +74,7 @@ flowchart LR
     L -->|seats, score, who moved| B
 ```
 
-This is the design being deployed, in the Mumbai region (ap-south-1).
+Both run in the Mumbai region (ap-south-1).
 
 - **AWS Lambda** runs the solver. It only runs when someone asks for a plan.
 - **AWS Amplify Hosting** serves the website.
@@ -90,7 +90,7 @@ cd shaadi-seating-solver
 python local_server.py
 ```
 
-Open http://localhost:8000 and press **Seat the 400 sample guests**. The local server calls the same handler that Lambda will call.
+Open http://localhost:8000 and press **Seat the 400 sample guests**. The local server calls the same handler that runs on Lambda.
 
 To see it in the terminal instead:
 
