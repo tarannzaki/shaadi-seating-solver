@@ -101,10 +101,6 @@ function chair({ table: id, slot }) {
 function drawHall() {
   const map = $("map");
   map.replaceChildren();
-  // Cold air coming in from the door.
-  for (const [dx, bend] of [[-150, -110], [-40, -40], [40, 50], [150, 120]]) {
-    draw("path", { class: "draught", d: `M${DOOR.x + dx / 3} ${DOOR.y} q ${bend / 3} -90 ${bend} -190` }, map);
-  }
   draw("line", { class: "door", x1: DOOR.x - 62, x2: DOOR.x + 62, y1: DOOR.y, y2: DOOR.y }, map);
   draw("text", { class: "note", x: DOOR.x + 80, y: DOOR.y + 5 }, map, "Main entrance, cold air comes in here");
 

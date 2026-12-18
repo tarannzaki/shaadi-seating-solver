@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shaadi Seating Solver</title>
   <meta name="description" content="Seats 400 winter wedding guests, then fits in a late RSVP while moving as few people as possible.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23f7a81b'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff9500'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -38,6 +38,8 @@
     <section class="hall" aria-label="Map of the wedding hall">
       <svg id="map" viewBox="0 0 1120 726" role="group" aria-label="42 tables. Choose a table to see who sits there."></svg>
       <ul class="legend">
+        <li><i class="dot warm"></i>Warm table</li>
+        <li><i class="dot cool"></i>Cool table</li>
         <li><i class="dot"></i>Guest</li>
         <li><i class="dot old"></i>Grandparent</li>
         <li><i class="dot chair"></i>Wheelchair user</li>
